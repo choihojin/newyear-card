@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- 새해 다짐 카드. 서버 없이 이 폴더만 올리면 동작한다. -->
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>새해 다짐 카드</title>
+<meta name="description" content="새해 다짐을 카드로 꾸며 저장하고 공유해요.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main class="app">
+ <header class="bar"><h1>새해 다짐 카드</h1>
+  <div class="size" role="group" aria-label="카드 크기"><button type="button" data-size="tall">폰용</button><button type="button" data-size="wide">컴퓨터용</button></div></header>
+ <div class="work">
+  <div class="stage"><div class="card">
+   <canvas id="card" role="img" aria-label="카드 미리보기"></canvas>
+   <svg id="over" aria-hidden="true"></svg>
+  </div></div>
+  <div class="ctl">
+   <h2>다짐 <span><b data-count>0</b> / 60</span></h2>
+   <textarea maxlength="60" aria-label="다짐 문구" placeholder="올해의 다짐을 적어 주세요"></textarea>
+   <h2>배경</h2><div class="row" id="backs"></div>
+   <label class="mine">내 사진 넣기<input type="file" accept="image/*" id="photo"></label>
+   <p class="free">무료 사진 찾기 <a href="https://pixabay.com/ko/" target="_blank" rel="noopener noreferrer">픽사베이</a> <a href="https://unsplash.com/ko" target="_blank" rel="noopener noreferrer">언스플래시</a> <a href="https://gongu.copyright.or.kr/" target="_blank" rel="noopener noreferrer">공유마당</a><br>사진을 저장한 뒤 '내 사진 넣기'로 골라 주세요.</p>
+   <h2>글꼴</h2><div class="row three" id="fonts"></div>
+   <h2>스티커 <span>여러 개 고를 수 있어요</span></h2><div class="row" id="sticks"></div>
+   <label class="mine">사진 스티커 붙이기<input type="file" accept="image/*" multiple id="photos"></label>
+   <div class="edit" hidden><label>크기 <input type="range" min="120" max="1200" step="10" aria-label="스티커 크기"></label><button type="button" id="del">삭제</button></div>
+   <p class="free">카드 위의 글과 스티커는 끌어서 옮겨요. 스티커를 누르면 오른쪽 위 ×로 지우고, 오른쪽 아래를 끌어 크기를 바꿔요.</p>
+   <div class="act"><button type="button" class="go" id="share" disabled>카톡으로 공유</button><button type="button" id="save" disabled>이미지 저장</button></div>
+   <p class="say" role="status"></p>
+  </div>
+ </div>
+</main>
+<section class="guide"><h2>저작권 안내</h2><ul>
+ <li>기본 배경과 스티커는 이 카드를 위해 코드로 직접 그린 그림이에요.</li>
+ <li>직접 넣는 사진은 내가 찍었거나 사용 허락을 받은 것만 써 주세요. 연예인 사진, 캐릭터, 인터넷에서 퍼 온 그림은 저작권이나 초상권에 걸릴 수 있어요.</li>
+ <li>무료 사진도 저작권이 없다는 뜻은 아니에요. 상업적 사용, 수정, 출처 표시 조건을 사진마다 확인해 주세요.</li>
+ <li>다른 사람이 나온 사진은 그 사람의 동의를 받고 공유해 주세요.</li>
+ <li>직접 넣은 사진과 글에 대한 책임은 카드를 만든 사람에게 있어요.</li>
+ <li>글꼴은 고운바탕, 주아, 나눔손글씨 펜을 써요. 셋 다 SIL Open Font License 1.1이라 상업적으로 쓰거나 함께 배포할 수 있지만, 글꼴만 따로 팔 수는 없어요.
+  라이선스 원문: <a href="fonts/GowunBatang-OFL.txt">고운바탕</a> <a href="fonts/Jua-OFL.txt">주아</a> <a href="fonts/NanumPenScript-OFL.txt">나눔손글씨 펜</a></li></ul></section>
+<footer class="foot">직접 찍었거나 사용이 허락된 사진만 넣어 주세요. 사진마다 사용 조건이 다를 수 있어요.<br>올린 사진은 이 기기 안에서만 쓰고 서버로 보내지 않아요.</footer>
+<dialog id="sheet"><p>이미지를 길게 눌러 저장해 주세요.</p><img alt="완성된 새해 다짐 카드">
+ <div class="act"><a class="go" id="file">파일로 받기</a><button type="button" id="close">닫기</button></div></dialog>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,62 @@
+/* 글꼴은 모두 이 폴더에서 불러온다. 외부 서버를 쓰지 않는다 */
+@font-face{font-family:"Gowun Batang";src:url("fonts/GowunBatang-Regular.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Jua";src:url("fonts/Jua-Regular.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Nanum Pen Script";src:url("fonts/NanumPenScript-Regular.ttf") format("truetype");font-display:swap}
+
+:root{--ink:#22302b;--soft:#5c6963;--line:#d8ddd6;--paper:#fff;--page:#e9ede7;--accent:#c8402f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 28px);background:var(--page);color:var(--ink);word-break:keep-all;
+     font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+button,textarea{font:inherit;color:inherit} button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #2f7a68;outline-offset:2px}
+.app{background:var(--paper)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 10px}
+.bar h1{font-size:17px;margin:0}
+.size{display:flex;flex:none;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.size button{border:0;background:none;min-height:44px;padding:0 12px;font-size:13px}
+.size [aria-pressed=true]{background:var(--ink);color:#fff}
+.stage{padding:4px 18px 16px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+/* 카드 그림(canvas) 위에 고르기 표시(svg)를 겹친다. 표시는 저장본에 들어가지 않는다 */
+.card{position:relative;border-radius:12px;box-shadow:0 8px 24px #22302b30}
+.card.tall{width:225px;aspect-ratio:9/16} .card.wide{width:100%;aspect-ratio:16/9}
+.card canvas{display:block;width:100%;height:100%;border-radius:12px}
+.card svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+[data-item],[data-text]{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.ctl{padding:4px 18px 18px;min-width:0}
+.ctl h2{font-size:13px;margin:14px 0 7px;display:flex;justify-content:space-between} .ctl h2 span,.ctl h2 b{font-weight:400;color:var(--soft)}
+textarea{display:block;width:100%;height:70px;resize:none;border:1px solid #aeb9b1;border-radius:10px;padding:10px 12px;font-size:16px;line-height:1.45;background:#fff}
+.row{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.row.three{grid-template-columns:repeat(3,1fr)}
+.row button{min-width:0;min-height:44px;padding:0;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;font-size:16px}
+.row button svg{display:block;margin:auto} .row [aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.mine{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;border:1px dashed #8d9b92;
+      border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
+.mine input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.mine:focus-within{outline:3px solid #2f7a68;outline-offset:2px}
+.edit{display:flex;align-items:center;gap:12px;margin-top:8px;font-size:14px}
+.edit label{flex:1;display:flex;align-items:center;gap:10px;min-width:0} .edit input{flex:1;min-width:0;height:44px;accent-color:var(--accent)}
+.edit button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.free{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--soft)} .free a{display:inline-block;padding:9px 5px;color:#2f7a68;font-size:14px}
+.act{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:18px}
+.act button,.act a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;font-weight:700;border:1px solid var(--accent);background:#fff;color:var(--accent);text-decoration:none}
+.act .go{background:var(--accent);color:#fff} .act button:disabled{opacity:.4;cursor:default}
+.say{min-height:20px;margin:9px 0 0;font-size:13px;line-height:1.5;color:var(--soft);text-align:center}
+.guide{max-width:640px;margin:28px auto 0;padding:0 18px;font-size:14px;line-height:1.6}
+.guide h2{font-size:16px;margin:0 0 6px} .guide ul{margin:0;padding-left:20px} .guide li{margin:5px 0} .guide a{color:#2f7a68;margin-right:6px}
+.foot{max-width:640px;margin:24px auto 0;padding:0 18px;font-size:12px;line-height:1.6;color:var(--soft);text-align:center}
+dialog{width:min(92vw,520px);max-height:92vh;border:0;border-radius:16px;padding:16px;color:var(--ink)}
+dialog::backdrop{background:#000a}
+dialog p{margin:0 0 10px;text-align:center;font-size:15px}
+dialog img{display:block;max-width:100%;max-height:62vh;margin:auto;border-radius:8px;-webkit-touch-callout:default}
+
+/* 컴퓨터: 왼쪽 미리보기, 오른쪽 메뉴 */
+@media (min-width:800px){
+ body{padding-top:28px}
+ .app{max-width:1200px;margin:0 auto;border-radius:14px;box-shadow:0 4px 24px #22302b18}
+ .work{display:grid;grid-template-columns:minmax(0,1fr) 340px;border-top:1px solid var(--line)}
+ .stage{background:#f3f5f1;padding:28px;border-bottom-left-radius:14px}
+ .card.tall{width:min(100%,360px)}
+ .ctl{padding:16px 18px;border-left:1px solid var(--line)} .ctl h2:first-child{margin-top:0}
+}
