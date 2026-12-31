@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="피클볼 첫걸음">
+<meta property="og:description" content="1분만 보면 바로 칠 수 있어요">
+<title>피클볼 첫걸음</title>
+<style>
+ *{box-sizing:border-box}
+ body{margin:0;background:#07101d;color:#e6f3ff;font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;line-height:1.6;word-break:keep-all}
+ main{max-width:620px;margin:0 auto;padding:24px 16px calc(env(safe-area-inset-bottom) + 40px)}
+ h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:32px 0 10px;color:#ffd84d}p{margin:0 0 10px}
+ .dim{color:#9cc3dc;font-size:14px}
+ .film{background:#0d1c30;border:1px solid #24435f;border-radius:18px;overflow:hidden;margin-top:18px}
+ .film svg{display:block;width:100%;height:auto}
+ .cap{padding:12px 16px 4px;min-height:104px}.cap b{display:block;font-size:18px;color:#ffd84d}
+ .bar{height:4px;background:#1b3550}.bar i{display:block;height:100%;width:0;background:#ffd84d}
+ .ctl{display:flex;gap:8px;padding:10px 12px 14px}
+ .ctl button{flex:1;min-height:46px;border:1px solid #2f5575;border-radius:12px;background:#142a43;color:#e6f3ff;font:inherit;font-weight:700}
+ .card{background:#0f2035;border:1px solid #203d58;border-radius:14px;padding:13px 15px;margin-bottom:9px}
+ .card b{color:#fff}.card span{display:block;font-size:15px;color:#c3dcec}
+ a{color:#7fd8ff}li{margin-bottom:7px}ul{padding-left:20px;margin:0}
+</style></head><body><main>
+<h1>피클볼 첫걸음</h1>
+<p class="dim">처음이어도 괜찮아요. 아래 1분짜리 움직이는 그림만 보고 오면 바로 칠 수 있어요.</p>
+
+<div class="film">
+ <svg id="view" viewBox="0 0 360 230" role="img" aria-label="피클볼 규칙을 보여 주는 움직이는 그림"></svg>
+ <div class="bar"><i id="prog"></i></div>
+ <div class="cap" aria-live="polite"><b id="title"></b><span id="text"></span></div>
+ <div class="ctl"><button id="prev">이전</button><button id="play">멈춤</button><button id="next">다음</button></div>
+</div>
+
+<h2>이것만 기억해요</h2>
+<div class="card"><b>1. 서브는 아래에서 위로, 대각선으로</b><span>맨 뒤 선 밖에서 한 번만 넣어요. 키친이나 키친 선에 떨어지면 실패예요.</span></div>
+<div class="card"><b>2. 처음 두 번은 꼭 튀긴 뒤에 치기</b><span>받는 팀도 한 번, 서브한 팀도 한 번 기다려요. 그다음부터는 공중에서 쳐도 돼요.</span></div>
+<div class="card"><b>3. 키친에서는 공중볼 금지</b><span>네트 앞 약 2.1m가 키친이에요. 안이나 선을 밟고 공중볼을 치면 실패예요. 튄 공은 들어가서 쳐도 돼요.</span></div>
+<div class="card"><b>4. 점수는 서브한 팀만</b><span>보통 11점을 먼저 내고 2점 차가 나면 이겨요. 점수 부르는 건 같이 치는 사람이 도와줄 거예요.</span></div>
+
+<h2>처음엔 이렇게</h2>
+<ul>
+ <li>세게 치지 말고, 네트만 넘긴다는 마음으로 살살 쳐요.</li>
+ <li>둘 사이로 온 공은 "내가!" 하고 먼저 말해요.</li>
+ <li>뒤로 넘어가는 공은 뒷걸음질하지 말고 몸을 돌려 따라가요.</li>
+ <li>옆 코트 공이 들어오면 "볼!" 하고 외치고 바로 멈춰요.</li>
+ <li>못 넘겨도 괜찮아요. 처음엔 다 그래요.</li>
+</ul>
+
+<h2>챙겨 올 것</h2>
+<p>편한 운동복, 바닥이 미끄럽지 않은 운동화, 물, 수건, 긴 머리면 머리끈.</p>
+
+<h2>진짜 영상도 보고 싶다면</h2>
+<ul>
+ <li><a href="https://www.youtube.com/watch?v=j5MbYhC8W2k">피클볼 경기 방법과 규칙</a> (제주시체육회, 한국어)</li>
+ <li><a href="https://www.youtube.com/watch?v=aTSQ88XaauY">90초 규칙 설명</a> (영어)</li>
+</ul>
+<p class="dim" style="margin-top:28px">규칙은 <a href="https://usapickleball.org/what-is-pickleball/official-rules/rules-summary/">USA Pickleball 규칙 요약</a>과 <a href="https://www.wilson.com/en-us/blog/pickleball/how-tos/what-are-rules-pickleball">Wilson 안내</a>를 참고했어요. 코트마다 조금 다를 수 있어요.</p>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const mix=(a,b,t)=>a+(b-a)*t,cl=t=>Math.max(0,Math.min(1,t));
+// 공이 지나는 길: [시작 x,y, 끝 x,y, 높이, 시작 시각, 끝 시각]
+function fly(path,t){
+ for(const [x,y,X,Y,h,a,b] of path)if(t<=b){const k=cl((t-a)/(b-a));return [mix(x,X,k),mix(y,Y,k)-4*h*k*(1-k)];}
+ const p=path[path.length-1];return [p[2],p[3]];}
+const txt=(x,y,s,c='#fff',z=13)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${z}" font-weight="700" text-anchor="middle">${s}</text>`;
+const ball=([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#e6ff4d" stroke="#6d7d00"/>`;
+const man=(x,y,c,face=1)=>`<g transform="translate(${x} ${y})" stroke="${c}" stroke-width="5" stroke-linecap="round" fill="none"><circle cy="-50" r="7" fill="${c}"/><path d="M0-41V-20L-7 0M0-20L7 0M0-36L${14*face}-28"/><ellipse cx="${20*face}" cy="-31" rx="6" ry="8" fill="${c}" stroke="none"/></g>`;
+const dot=(x,y,c,s)=>`<circle cx="${x}" cy="${y}" r="10" fill="${c}"/>`+txt(x,y+4,s,'#08111d',11);
+const A='#5fd4ff',B='#ff9d7a';
+// 위에서 본 코트
+const top=(hot)=>`<rect width="360" height="230" fill="#0d1c30"/><rect x="20" y="42" width="320" height="146" fill="#22668f"/>
+ <rect x="129" y="42" width="102" height="146" fill="${hot?'#d9643c':'#2f7f63'}"/>
+ <path d="M20 42H340V188H20zM129 42V188M231 42V188M20 115H129M231 115H340" fill="none" stroke="#fff" stroke-width="2"/>
+ <path d="M180 34V196" stroke="#fff" stroke-width="4" stroke-dasharray="4 3"/>`;
+// 옆에서 본 코트
+const side=`<rect width="360" height="230" fill="#0d1c30"/><rect y="190" width="360" height="40" fill="#22668f"/>
+ <rect x="129" y="190" width="102" height="10" fill="#d9643c"/><path d="M180 190V154" stroke="#fff" stroke-width="4"/>`+txt(180,217,'키친','#ffd0bd',12);
+const bang=(t,at,x,s)=>t>at&&t<at+.16?`<ellipse cx="${x}" cy="190" rx="${10+(t-at)*120}" ry="4" fill="none" stroke="#ffd84d" stroke-width="3"/>`+txt(x,176,s,'#ffd84d',14):'';
+const serve=[[14,160,290,82,34,.15,.75],[290,82,326,72,8,.75,.9]];
+const two=[[30,150,285,190,70,.04,.26],[285,190,322,150,14,.26,.36],[322,150,75,190,70,.36,.58],[75,190,38,150,14,.58,.68],[38,150,258,148,50,.68,.9]];
+const SCENES=[
+ {ms:7000,title:'코트는 이렇게 생겼어요',text:'배드민턴 코트만 한 크기예요. 네트 앞 주황색 자리가 키친이에요.',
+  draw:t=>top(Math.sin(t*22)>-.3)+txt(180,24,'네트')+txt(180,212,'키친 (네트 양쪽 약 2.1m)','#ffb79c')+dot(60,78,A,'나')+dot(60,152,A,'짝')+dot(300,78,B,'상')+dot(300,152,B,'대')},
+ {ms:8000,title:'서브는 대각선으로',text:'아래에서 위로 쳐서, 키친을 넘겨 대각선 칸에 넣어요. 기회는 한 번이에요.',
+  draw:t=>top(false)+`<rect x="232" y="43" width="107" height="71" fill="#ffd84d" opacity="${.25+.15*Math.sin(t*25)}"/>`+dot(12,170,A,'나')+dot(110,70,A,'짝')+dot(348,72,B,'상')+dot(245,152,B,'대')+ball(fly(serve,t))+txt(286,30,'여기!','#ffd84d')},
+ {ms:11000,title:'처음 두 번은 튀긴 뒤에',text:'서브도 한 번, 돌아온 공도 한 번 튀긴 뒤에 쳐요. 그다음부터는 공중에서 쳐도 돼요.',
+  draw:t=>side+man(20,190,A)+man(mix(340,276,cl((t-.45)/.35)),190,B,-1)+ball(fly(two,t))+bang(t,.26,285,'한 번!')+bang(t,.58,75,'두 번!')+(t>.88?txt(262,112,'이제 바로 쳐도 OK','#8dffc8',14):'')},
+ {ms:8000,title:'키친에서 공중볼은 안 돼요',text:'키친 안이나 선을 밟고 공중볼을 치면 실패예요. 선 뒤에 서서 치면 괜찮아요.',
+  draw:t=>{const bad=t<.5,k=bad?t*2:t*2-1,x=bad?152:104;
+   return side+man(x,190,A)+ball(fly([[320,150,x+22,158,52,.05,.6],[x+22,158,310,170,40,.6,1]],k))+(k>.6?txt(x,120,bad?'✕ 실패':'○ 좋아요',bad?'#ff8a9b':'#8dffc8',18):'');}},
+ {ms:7000,title:'튄 공은 들어가서 쳐도 돼요',text:'키친에 떨어져 한 번 튄 공은 안으로 들어가서 쳐도 괜찮아요. 치고 나서 다시 뒤로 나와요.',
+  draw:t=>side+man(t<.75?mix(100,132,cl((t-.3)/.25)):mix(132,100,cl((t-.8)/.2)),190,A)+ball(fly([[320,150,150,190,55,.05,.45],[150,190,154,160,8,.45,.6],[154,160,300,175,45,.6,.95]],t))+bang(t,.45,150,'통!')+(t>.65?txt(120,110,'○ 좋아요','#8dffc8',18):'')},
+ {ms:9000,title:'점수는 서브한 팀만 얻어요',text:'서브 전에 우리 점수, 상대 점수, 서버 번호를 불러요. 11점을 먼저 내고 2점 차가 나면 이겨요.',
+  draw:t=>`<rect width="360" height="230" fill="#0d1c30"/>`+[['0','우리 점수',A],['0','상대 점수',B],['2','서버 번호','#ffd84d']].map(([n,s,c],i)=>t>.06+i*.14?txt(70+i*110,105,n,c,64)+txt(70+i*110,135,s,'#c3dcec',14):'').join('')+(t>.55?txt(180,185,'첫 서브는 "0, 0, 2"로 시작!','#ffd84d',17):'')},
+ {ms:5000,title:'이제 준비 끝!',text:'세게보다 살살, 네트만 넘기면 돼요. 재미있게 쳐요!',
+  draw:t=>side+man(60,190,A)+man(300,190,B,-1)+ball(fly([[82,158,278,158,55,0,.25],[278,158,82,158,55,.25,.5],[82,158,278,158,55,.5,.75],[278,158,82,158,55,.75,1]],t))+txt(180,50,'즐겁게!','#ffd84d',30)}];
+const total=SCENES.reduce((s,x)=>s+x.ms,0);
+let now=0,at=0,last=0,on=true;
+function label(){$('title').textContent=(now+1)+'. '+SCENES[now].title;$('text').textContent=SCENES[now].text;}
+function draw(){
+ $('view').innerHTML=SCENES[now].draw(cl(at/SCENES[now].ms));
+ $('prog').style.width=(SCENES.slice(0,now).reduce((s,x)=>s+x.ms,0)+at)/total*100+'%';}
+function setOn(v){on=v;$('play').textContent=on?'멈춤':now===SCENES.length-1&&at>=SCENES[now].ms?'처음부터':'재생';}
+function go(n){now=Math.max(0,Math.min(SCENES.length-1,n));at=0;label();draw();setOn(true);}
+function tick(ts){
+ const d=Math.min(100,ts-last);last=ts;
+ if(on){at+=d;
+  if(at>=SCENES[now].ms){if(now<SCENES.length-1){now++;at=0;label();}else{at=SCENES[now].ms;setOn(false);}}
+  draw();}
+ requestAnimationFrame(tick);}
+$('prev').onclick=()=>go(now-1);$('next').onclick=()=>go(now+1);
+$('play').onclick=()=>{if(!on&&now===SCENES.length-1&&at>=SCENES[now].ms)go(0);else setOn(!on);};
+label();draw();requestAnimationFrame(ts=>{last=ts;tick(ts);});
+})();
+</script>
+</main></body></html>
